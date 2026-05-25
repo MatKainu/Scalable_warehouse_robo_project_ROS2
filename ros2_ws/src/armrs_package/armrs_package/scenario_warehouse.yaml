@@ -1,0 +1,72 @@
+# scenario_warehouse.yaml
+# Scalable Warehouse Multi-Robot System. Full Demo
+#
+# Demonstrates all 4 algorithms working together:
+#
+# COLLISION (APF+CBF)     — avoids shelves and other robots
+# FORMATION               — square shape maintained through aisles
+# CONSENSUS               — distributed estimation of fleet centroid
+# CONNECTIVITY            — keeps communication graph connected
+#
+# Sim explanation:
+# All robots start to go on same spot and robot 2 try to diverse but agrees to stay in formation (communication)
+# Consensus is calculating new goal that all the robots agree to (consensus)
+# In the beginning of the demo they make a square (formation)
+# Almost hitting the wall but all the robots fix the formation and miss the wall (collision)
+#
+# sim_setup.yaml flags:
+#   use_collision:     true
+#   use_formation:     true
+#   use_consensus:     true
+#   use_communication: true
+
+robot_ID: [1, 2, 3, 5]
+
+formation:
+  1:
+    member: [1, 2, 3, 5]
+    # Start clustered in bottom centre — formation visible immediately
+    init_pos: [
+      [2.5, 0.5, 0.0],
+      [4.5, 0.5, 0.0],
+      [2.5, 1.5, 0.0],
+      [4.5, 1.5, 0.0]
+    ]
+    adjacency_mat: [
+      [0, 1, 1, 1],
+      [1, 0, 1, 1],
+      [1, 1, 0, 1],
+      [1, 1, 1, 0]
+    ]
+
+goals:
+  1: [[3.5, 2.0], [3.5, 6.0], [1.0, 6.5]]
+  2: [[3.5, 6.0], [3.5, 6.0], [1.0, 6.5]]
+  3: [[3.5, 2.0], [3.5, 6.0], [1.0, 6.5]]
+  5: [[3.5, 2.0], [3.5, 6.0], [1.0, 6.5]]
+
+# Square formation 1.5m side
+formation_offsets:
+  1: [-0.75,  0.75]
+  2: [ 0.75,  0.75]
+  3: [-0.75, -0.75]
+  5: [ 0.75, -0.75]
+
+# Desired displacements from each robot d*_ij = q*_j - q*_i
+desired_displacements:
+  1:
+    2: [ 1.5,  0.0]
+    3: [ 0.0, -1.5]
+    5: [ 1.5, -1.5]
+  2:
+    1: [-1.5,  0.0]
+    3: [-1.5, -1.5]
+    5: [ 0.0, -1.5]
+  3:
+    1: [ 0.0,  1.5]
+    2: [ 1.5,  1.5]
+    5: [ 1.5,  0.0]
+  5:
+    1: [-1.5,  1.5]
+    2: [ 0.0,  1.5]
+    3: [-1.5,  0.0]

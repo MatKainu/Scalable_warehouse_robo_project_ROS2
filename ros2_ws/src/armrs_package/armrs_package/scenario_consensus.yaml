@@ -1,0 +1,33 @@
+# scenario_consensus.yaml
+# Demonstrates Distributed Average Consensus
+#
+# Robots start at very different x-positions.
+# Each robot estimates the fleet average x-position using only
+# local neighbour exchanges no central coordinator.
+# Robots should meet in the middle of the arena
+#
+# sim_setup.yaml flags:
+#   use_collision:     false
+#   use_formation:     false
+#   use_consensus:     true
+#   use_communication: false
+
+robot_ID: [1, 2, 3, 5]
+
+formation:
+  1:
+    member: [1, 2, 3, 5]
+
+    init_pos: [
+      [1.0, 1.0, 0.],   # robot 1: bottom-left
+      [6.0, 1.0, 0.],   # robot 2: bottom-right
+      [1.0, 6.0, 0.],   # robot 3: top-left
+      [6.0, 6.0, 0.]    # robot 5: top-right
+    ]
+    # 1 <-> 2 <-> 5 <-> 3 <-> 1
+    adjacency_mat: [
+      [0, 1, 1, 0],
+      [1, 0, 0, 1],
+      [1, 0, 0, 1],
+      [0, 1, 1, 0]
+    ]

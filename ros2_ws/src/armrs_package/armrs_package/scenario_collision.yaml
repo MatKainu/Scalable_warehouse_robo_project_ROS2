@@ -1,0 +1,34 @@
+# scenario_collision.yaml
+# Demonstrates Collision Avoidance (APF + CBF-QP)
+# Robots navigate from corners to opposite corners, crossing paths.
+# APF handles lidar-detected unknown obstacles.
+# CBF-QP provides formal safety guarantee for known obstacles and robots.
+#
+# sim_setup.yaml flags:
+#   use_collision:      true
+#   use_formation:      false
+#   use_consensus:      false
+#   use_communication:  false
+robot_ID: [1, 2, 3, 5]
+
+formation:
+  1:
+    member: [1, 2, 3, 5]
+    init_pos: [
+      [0.5, 0.5, 0.],       # robot 1: bottom-left corner
+      [6.5, 0.5, 3.14159],  # robot 2: bottom-right corner
+      [0.5, 6.5, 0.],       # robot 3: top-left corner
+      [6.5, 6.5, 3.14159]   # robot 5: top-right corner
+    ]
+    adjacency_mat: [
+      [0, 1, 1, 1],
+      [1, 0, 1, 1],
+      [1, 1, 0, 1],
+      [1, 1, 1, 0]
+    ]
+
+goals:
+  1: [[1.8, 3.0], [3.5, 5.0], [6.5, 6.5]]
+  2: [[5.2, 3.0], [3.5, 5.0], [0.5, 6.5]]
+  3: [[1.8, 3.8], [3.5, 1.0], [6.5, 0.5]]
+  5: [[5.2, 3.8], [3.5, 1.0], [0.5, 0.5]]

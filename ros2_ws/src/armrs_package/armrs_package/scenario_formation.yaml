@@ -1,0 +1,60 @@
+# Demonstrates: Displacement-based Formation Control
+#
+# Control law from lecture:
+#   u_i = k * sum_{j in N_i} w_ij * (q_j - q_i - d*_ij)
+#   where d*_ij = desired displacement = q*_j - q*_i
+#
+# Robots converge to the square shape and then move together.
+#
+# sim_setup.yaml flags:
+#   use_collision:      false
+#   use_formation:      true
+#   use_consensus:      false
+#   use_communication:  false
+
+robot_ID: [1, 2, 3, 5]
+
+formation:
+  1:
+    member: [1, 2, 3, 5]
+    init_pos: [
+      [1.0, 1.0, 0.],
+      [6.0, 1.0, 0.],
+      [1.0, 6.0, 0.],
+      [6.0, 6.0, 0.]
+    ]
+    adjacency_mat: [
+      [0, 1, 1, 1],
+      [1, 0, 1, 1],
+      [1, 1, 0, 1],
+      [1, 1, 1, 0]
+    ]
+
+# Shared waypoints — the formation reference point tracks these.
+# All robots use the same list so they advance together.
+goals:
+  1: [[3.5, 3.5], [5.5, 5.5], [1.5, 5.5], [3.5, 3.5]]
+  2: [[3.5, 3.5], [5.5, 5.5], [1.5, 5.5], [3.5, 3.5]]
+  3: [[3.5, 3.5], [5.5, 5.5], [1.5, 5.5], [3.5, 3.5]]
+  5: [[3.5, 3.5], [5.5, 5.5], [1.5, 5.5], [3.5, 3.5]]
+
+# Desired displacements d*_ij = q*_j - q*_i per robot per neighbour.
+# d*_ij means: from robot i perspective, robot j should be at this offset
+# Note: d*_ij = -d*_ji is antisymmetric
+desired_displacements:
+  1:
+    2: [ 1.5,  0.0]
+    3: [ 0.0, -1.5]
+    5: [ 1.5, -1.5]
+  2:
+    1: [-1.5,  0.0]
+    3: [-1.5, -1.5]
+    5: [ 0.0, -1.5]
+  3:
+    1: [ 0.0,  1.5]
+    2: [ 1.5,  1.5]
+    5: [ 1.5,  0.0]
+  5:
+    1: [-1.5,  1.5]
+    2: [ 0.0,  1.5]
+    3: [-1.5,  0.0]
