@@ -17,8 +17,10 @@
         Warehouse (all algorithms) = Comment block 1. use block 2.
 
 5. Run the simulation in the terminal by building colcon, point to source and run ROS2_sim_launch.py with command:
-         $ cd <path to ros2_wc>
+         $ cd <path to ros2_ws>
          $ colcon build --symlink-install; source install/setup.bash; ros2 launch armrs_package ROS2_sim_launch.py
 
     Matplot lib should pop up and robots moves respectively if no errors occured during setting path. Preferably for the ros2_ws use path:
         "/home/<USER>/Documents/<PROJECT_NAME>/ros2_ws/src/"
+
+6. To stop the simulation press ctrl+c
